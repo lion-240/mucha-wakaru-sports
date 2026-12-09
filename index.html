@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わかるスポーツルール</title>
+<meta name="claude:search" content="観戦初心者向けに、サッカー・野球・ラグビー・アメフト・フェンシングのルールをまとめたサイト。競技を選ぶと、勝ち方・点の入り方・試合が止まる理由・よく聞く言葉・観戦のコツが図つきで読める。スポーツ雑誌風の太い英字見出しと、星つきの枠ラベルやハイライトを使ったデザイン。ルールブック、観戦ガイド。">
+<meta name="description" content="試合を観に行って「今なにが起きたの？」をなくす、観戦初心者のためのスポーツルールサイト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: スタンドの隣の友だちが教えてくれる、短くて明るい言葉
+   IDEA: スポーツ雑誌の特集ページ。競技ごとに1号ずつ
+   PICTURE: 各競技のフィールド図（ここで何が起きたら点か／止まるか）
+   COLOUR and TYPE: 紙の白×インク黒、競技ごとのハイライト1色。Anton＋Zen Kaku Gothic New
+   LAYOUT: 表紙（競技カード）→ 特集ページ（30秒→点→笛→言葉→見どころ） */
+:root{color-scheme:light;--bg:#f4f3ee;--paper:#fff;--ink:#111;--sub:#555;--ac:#b9f23f;--line:1.5px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.en{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;text-transform:uppercase}
+.hl{background:linear-gradient(transparent 55%,var(--ac) 55%,var(--ac) 92%,transparent 92%);padding:0 .1em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* 共通パーツ：☆つき枠ラベル・星つき名札 */
+.tag{display:inline-flex;align-items:center;gap:.45em;background:var(--paper);border:var(--line);padding:.3em .8em;font-weight:700;font-size:14px;line-height:1.4}
+.tag::before{content:"☆";font-size:15px}
+.name{position:relative;display:inline-block;background:var(--ac);border:var(--line);padding:.35em 1.1em .3em;font-size:22px}
+.hero .name{background:#fff;font-weight:900}
+.name i{position:absolute;font-style:normal;font-size:14px;line-height:1;color:var(--ink)}
+.name i:nth-of-type(1){left:-9px;bottom:-8px}.name i:nth-of-type(2){right:-9px;top:-8px}
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo .en{font-size:22px}
+.logo small{font-size:12px;font-weight:700;color:var(--sub)}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:12px;font-weight:700;border:var(--line);padding:4px 10px;background:var(--paper)}
+.nav a[aria-current]{background:var(--ink);color:#fff}
+@media(max-width:600px){.logo small{display:none}.nav a{font-size:11px;padding:3px 8px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><span class="en">Wakaru Sports</span><small>わかるスポーツルール</small></a>
+    <nav class="nav" id="nav" aria-label="競技"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<style>
+/* 表紙 */
+.cover{border-bottom:var(--line);padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,44px)}
+.cover .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:13px;margin-bottom:18px}
+.cover h1{margin:0;font-size:clamp(64px,15vw,168px)}
+.cover h1 span{display:block}
+.cover h1 .out{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.cover .ja{margin:18px 0 0;font-size:clamp(20px,3.4vw,30px);font-weight:900;line-height:1.4}
+.cover p.lead{max-width:34em;margin:14px 0 0;color:var(--sub)}
+.cv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
+.toc{background:var(--paper);border:var(--line);padding:18px 20px}
+.toc h2{margin:0 0 6px;font-size:40px}
+.toc a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;text-decoration:none;border-top:1.5px solid var(--ink);padding:10px 0;transition:padding .15s}
+.toc a:hover{padding-left:6px}
+.toc .en{font-size:26px}
+.toc b{font-weight:900;font-size:16px}
+.toc span.d{width:16px;height:16px;border:var(--line);border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding:clamp(24px,4vw,44px) 0 64px}
+.card{--ac:#ccc;display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:var(--line);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.card:active{transform:scale(.98);box-shadow:none}
+.card .face{position:relative;background:var(--ac);border-bottom:var(--line);padding:16px 16px 14px;min-height:170px;overflow:hidden}
+.card .no{font-size:14px}
+.card .big{font-size:clamp(48px,7vw,64px);margin-top:26px;position:relative;z-index:1}
+.card .face svg{position:absolute;right:-18px;top:-14px;width:130px;height:130px;opacity:.95}
+.card .body{padding:14px 16px 16px}
+.card h3{margin:0;font-size:20px;font-weight:900;line-height:1.4}
+.card p{margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.card .go{display:inline-block;margin-top:12px;font-size:14px}
+</style>
+
+<style>
+/* 特集ページ */
+.hero{background:var(--ac);border-bottom:var(--line);padding:clamp(24px,5vw,52px) 0 clamp(26px,4vw,40px)}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-weight:700;font-size:13px}
+.hero h1{margin:16px 0 0;font-size:clamp(68px,17vw,190px);word-break:break-word}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:18px}
+.hero .catch{font-size:clamp(18px,2.6vw,24px);font-weight:900;line-height:1.5;margin:0}
+.sec{padding:clamp(32px,5vw,56px) 0;border-bottom:var(--line)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{margin:0;font-size:clamp(40px,7vw,64px)}
+.sh .tag{margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{background:var(--paper);border:var(--line);padding:16px}
+.fact b{display:block;font-size:13px;color:var(--sub)}
+.fact strong{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:900;line-height:1.35;margin:4px 0 6px}
+.fact p{margin:0;font-size:14px;line-height:1.65}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--paper);border:var(--line);margin-top:18px;padding:14px}
+.fig svg{display:block;width:100%;height:auto;max-height:340px}
+.fig figcaption{font-size:14px;font-weight:700;margin-top:8px}
+.pts{display:grid;gap:12px}
+.pt{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border:var(--line);padding:14px 16px}
+.pt .n{font-size:52px;text-align:center}
+.pt .n small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:700;line-height:1.2;margin-top:4px}
+.pt h3{margin:0;font-size:18px;font-weight:900;line-height:1.45}
+.pt p{margin:4px 0 0;font-size:15px;line-height:1.65}
+@media(max-width:520px){.pt{grid-template-columns:70px minmax(0,1fr);gap:12px}.pt .n{font-size:40px}}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--paper);border:var(--line);padding:16px}
+.q h3{margin:0 0 6px;font-size:17px;font-weight:900;line-height:1.5}
+.q h3::before{content:"Q.";font-family:Anton,sans-serif;font-weight:400;margin-right:.4em}
+.q p{margin:0;font-size:15px;line-height:1.7}
+.q p::before{content:"→ ";font-weight:900}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0}
+@media(max-width:700px){.words{grid-template-columns:minmax(0,1fr)}}
+.w{border-top:1.5px solid var(--ink);padding:12px 0}
+.w dt{font-weight:900;font-size:17px}
+.w dd{margin:2px 0 0;font-size:15px;line-height:1.65;color:#222}
+.watch{display:grid;gap:14px}
+.tip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--ink);color:#fff;padding:18px}
+.tip .k{font-size:36px;color:var(--ac)}
+.tip h3{margin:0;font-size:18px;font-weight:900;line-height:1.5}
+.tip p{margin:4px 0 0;font-size:15px;line-height:1.7;color:#e8e8e8}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:32px 0 64px}
+.pager a{display:block;background:var(--paper);border:var(--line);padding:14px 16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.pager a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.pager a:active{transform:scale(.98);box-shadow:none}
+.pager small{font-size:12px;font-weight:700;color:var(--sub)}
+.pager .en{display:block;font-size:32px;margin-top:4px}
+.pager .nx{text-align:right}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+footer{border-top:var(--line);padding:22px 0 40px;font-size:13px;color:var(--sub)}
+footer .en{font-size:18px;color:var(--ink)}
+.fade{animation:up .35s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+
+<footer><div class="wrap"><span class="en">Wakaru Sports Rules</span><br>試合を観に行って「今なにが起きたの？」をなくすためのルールブック。大会やリーグによって細かいルールが違うことがあります。<br>by lion240</div></footer>
+
+<script>
+{
+const S=[
+{id:"soccer",en:"Soccer",ja:"サッカー",ac:"#b9f23f",no:"01",
+ catch:"ボールをゴールに入れた数を競う。いちばんシンプルで、いちばん「なんで止まった？」が多い。",
+ tag:"スタジアムデビュー前にチェック！",
+ icon:'<circle cx="65" cy="65" r="50" fill="#fff" stroke="#111" stroke-width="3"/><path d="M65 40l20 14-7 24H52l-7-24z" fill="#111"/><path d="M65 15v25M85 54l26-6M78 78l14 22M52 78l-14 22M45 54l-26-6" stroke="#111" stroke-width="3"/>',
+ facts:[["勝ち方","ゴールが多い方の勝ち","同点なら引き分け。負けたら終わりの試合は延長→PK戦で決着。"],["時間","前半45分＋後半45分","止まった時間はあとで足される（アディショナルタイム）。"],["人数","1チーム11人","うち1人がゴールキーパー。手が使えるのはGKだけ（自分のペナルティエリア内）。"]],
+ fig:{cap:"オフサイド：パスが出た瞬間、相手の後ろから2人目より前にいたらNG",svg:'<svg viewBox="0 0 360 200" role="img" aria-label="オフサイドの図"><rect x="8" y="10" width="344" height="180" fill="#b9f23f" stroke="#111" stroke-width="2"/><line x1="180" y1="10" x2="180" y2="190" stroke="#111" stroke-width="2"/><circle cx="180" cy="100" r="28" fill="none" stroke="#111" stroke-width="2"/><rect x="292" y="50" width="60" height="100" fill="none" stroke="#111" stroke-width="2"/><rect x="352" y="80" width="6" height="40" fill="#111"/><line x1="262" y1="14" x2="262" y2="186" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><circle cx="335" cy="100" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="262" cy="70" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="240" cy="140" r="9" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="150" cy="120" r="9" fill="#111"/><circle cx="285" cy="130" r="9" fill="#111"/><path d="M160 118 L272 132" stroke="#111" stroke-width="2" stroke-dasharray="3 4"/><text x="268" y="32" font-size="12" font-weight="700">ライン</text><text x="292" y="174" font-size="12" font-weight="700">ここで待つと×</text><text x="112" y="150" font-size="12" font-weight="700">パスを出す</text><text x="20" y="32" font-size="12" font-weight="700">● 攻める側　○ 守る側</text></svg>'},
+ pts:[["1","ゴール","ボール全体がゴールラインを越えたら1点。線にちょっとでも乗っていたらまだ入っていない。"],["1","PK（ペナルティキック）","ゴール前の四角（ペナルティエリア）で守る側が反則すると、キーパーと1対1で蹴れる。決まれば1点。"],["0","オウンゴールも1点","守る側が自分のゴールに入れてしまっても、相手チームの点になる。"]],
+ qa:[["線審が旗を上げて試合が止まった","たいていはオフサイド。パスを受ける人がずるく前で待っていた、というサイン。"],["笛が鳴って、相手ボールでキックから再開","ファウル（押す・引っぱる・足を引っかける等）。反則された側のフリーキックになる。"],["黄色いカード・赤いカード","イエローは警告。1試合で2枚もらうとレッド＝退場。退場した分の補充はできず、人数が減ったまま戦う。"],["審判が耳に手を当てて待っている","VAR（ビデオ判定）。ゴール・PK・一発退場・人違いなど、大事な場面だけ映像で確認している。"],["手に当たったのにそのまま続いている","ハンドは「手や腕でボールを扱った」か「腕で体を不自然に大きくした」ときだけ。たまたま当たっただけなら反則にならないことも。"],["審判が指で5、4…と数えている","2026/27の競技規則から、スローインやゴールキックをわざと遅らせると5秒のカウントダウン。過ぎると相手ボールになる。"]],
+ words:[["キックオフ","真ん中の円からの試合開始。点が入ったあとも、決められた側のキックオフで再開。"],["スローイン","ボールが横の線から出たら、最後に触っていない側が両手で投げ入れる。"],["コーナーキック","守る側が最後に触ってゴール横の線から出たら、攻める側が角から蹴る。"],["ゴールキック","攻める側が最後に触ってゴール横の線から出たら、守る側がゴール前から蹴る。"],["アディショナルタイム","前後半の最後に足される時間。電光掲示板の「+4」などがその分数。"],["PK戦","トーナメントで延長でも決まらないとき、5人ずつ交互に蹴って決める。"]],
+ watch:[["ボールより、ボールがない所を見る","パスが出る前に走り出している人がいるとゴールが近い。オフサイドぎりぎりの駆け引きもここ。"],["点が入らなくても「惜しい！」で盛り上がる","1試合1〜3点くらいが普通。シュートが枠に飛んだだけで拍手していい。"]]},
+
+{id:"baseball",en:"Baseball",ja:"野球",ac:"#ff9a4d",no:"02",
+ catch:"守りと攻めを交代しながら9回まで。ランナーが1周してホームに帰ったら1点。",
+ tag:"球場デビュー前にチェック！",
+ icon:'<circle cx="65" cy="65" r="50" fill="#fff" stroke="#111" stroke-width="3"/><path d="M38 28c14 18 14 56 0 74M92 28c-14 18-14 56 0 74" fill="none" stroke="#111" stroke-width="3"/><path d="M40 42l8-3M43 56l8-2M43 74l8 2M40 88l8 3M90 42l-8-3M87 56l-8-2M87 74l-8 2M90 88l-8 3" stroke="#111" stroke-width="3"/>',
+ facts:[["勝ち方","点が多い方の勝ち","9回で同点なら延長。プロ野球のふだんの試合は12回まで、それでも同点なら引き分け。"],["時間","9回（イニング）","時間ではなく回数で進む。1回に「表（ビジターの攻撃）」と「裏（ホームの攻撃）」がある。"],["人数","1チーム9人","守るときは9人全員がグラウンドへ。攻めるときは1人ずつ打席に立つ。"]],
+ fig:{cap:"1塁→2塁→3塁→本塁。反時計回りに1周して帰ってきたら1点",svg:'<svg viewBox="0 0 360 220" role="img" aria-label="ダイヤモンドの図"><path d="M180 205 L20 70 A230 230 0 0 1 340 70 Z" fill="#ff9a4d" stroke="#111" stroke-width="2"/><path d="M180 190 L250 120 L180 50 L110 120 Z" fill="#fff" stroke="#111" stroke-width="2"/><rect x="173" y="183" width="14" height="14" fill="#111"/><rect x="243" y="113" width="14" height="14" fill="#fff" stroke="#111" stroke-width="2"/><rect x="173" y="43" width="14" height="14" fill="#fff" stroke="#111" stroke-width="2"/><rect x="103" y="113" width="14" height="14" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="180" cy="128" r="7" fill="#111"/><path d="M204 170 L232 142" stroke="#111" stroke-width="3" marker-end="url(#ar)"/><path d="M232 98 L204 70" stroke="#111" stroke-width="3" marker-end="url(#ar)"/><path d="M156 70 L128 98" stroke="#111" stroke-width="3" marker-end="url(#ar)"/><path d="M128 142 L156 170" stroke="#111" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="262" y="125" font-size="13" font-weight="700">1塁</text><text x="190" y="40" font-size="13" font-weight="700">2塁</text><text x="68" y="125" font-size="13" font-weight="700">3塁</text><text x="196" y="210" font-size="13" font-weight="700">本塁</text><text x="190" y="136" font-size="11" font-weight="700">ピッチャー</text></svg>'},
+ pts:[["1","ランナーが本塁に帰る","ヒットや相手のミスで塁を進み、ホームに帰ってきたら1人1点。"],["1〜4","ホームラン","打球が外野のフェンスを越えたら、打った人も塁にいた人も全員帰れる。満塁なら4点（満塁ホームラン）。"],["1","犠牲フライ","打者はアウトになるけど、フライが捕られたあとに3塁ランナーがホームへ走って点が入る作戦。"]],
+ qa:[["3人アウトになったら守りと攻めが交代","1回の攻撃はアウト3つまで。点が入らなくても交代する。"],["アウトになるのはどんなとき？","3ストライク（三振）、打ったボールをノーバウンドで捕られる、走る前にボールが塁に届く、ボールを持った守備にタッチされる、など。"],["ボールが4つで歩いて1塁へ","フォアボール（四球）。ストライクゾーンから外れた球を4回見送ると、打たなくても1塁に行ける。"],["ファウルなのにストライクが増えない","ファウルは2ストライクまではストライクに数えるけど、3つ目にはならない。だから粘ると球数が増える。"],["監督がベンチから出てきて止まった","「リクエスト」でビデオ判定を求めていることが多い。判定がひっくり返ることもある。"],["ピッチャーが投げるのをやめたのに相手が進んだ","ボーク。ランナーがいるときに投げるふりでだますと反則になり、ランナーが1つ進める。"]],
+ words:[["イニング","「回」のこと。9回の裏は、ホームが勝っていればやらずに終わる。"],["ストライク／ボール","ストライクゾーンを通る球がストライク。外れた球がボール。"],["盗塁","ピッチャーが投げる間に次の塁へ走ること。成功すると球場が沸く。"],["ダブルプレー","1回のプレーで2人アウトにすること。守る側の大チャンス。"],["DH（指名打者）","ピッチャーの代わりに打つ専門の人。使うリーグと使わないリーグがある。"],["満塁","1・2・3塁すべてにランナーがいる状態。点が入りやすい山場。"]],
+ watch:[["カウントを見る","スコアボードのB（ボール）・S（ストライク）・O（アウト）。「2ストライク」「2アウト満塁」は一番ドキドキする場面。"],["応援を一緒にやると一気に楽しい","選手ごとの応援歌やラッキーセブン（7回の攻撃前）の盛り上がりは球場ならでは。"]]},
+
+{id:"rugby",en:"Rugby",ja:"ラグビー",ac:"#ff5a5a",no:"03",
+ catch:"ボールを持って走り、相手のゴールラインの先に置いたら得点。パスは後ろにしか投げられない。",
+ tag:"はじめてのラグビー観戦に！",
+ icon:'<ellipse cx="65" cy="65" rx="54" ry="34" transform="rotate(-30 65 65)" fill="#fff" stroke="#111" stroke-width="3"/><path d="M40 80 L90 50" stroke="#111" stroke-width="3"/><path d="M55 64l6 10M63 59l6 10M71 54l6 10" stroke="#111" stroke-width="3"/>',
+ facts:[["勝ち方","点が多い方の勝ち","トライ・キックなど点の入り方は4種類。点差がつきやすい。"],["時間","前半40分＋後半40分","時間が来ても、ボールが外に出るなどでプレーが切れるまで続く。"],["人数","1チーム15人","体の大きい「フォワード」8人と、走って運ぶ「バックス」7人。"]],
+ fig:{cap:"パスは横か後ろだけ。前に進むのは走るか、キックで",svg:'<svg viewBox="0 0 360 200" role="img" aria-label="ラグビーのフィールド図"><rect x="8" y="10" width="344" height="180" fill="#ff5a5a" stroke="#111" stroke-width="2"/><rect x="300" y="10" width="52" height="180" fill="#fff" stroke="#111" stroke-width="2"/><line x1="300" y1="10" x2="300" y2="190" stroke="#111" stroke-width="4"/><path d="M300 78 h8 v-30 M300 122 h8 v30" stroke="#111" stroke-width="3" fill="none"/><line x1="304" y1="100" x2="304" y2="100"/><ellipse cx="326" cy="140" rx="12" ry="7" fill="#111"/><circle cx="210" cy="70" r="9" fill="#111"/><circle cx="170" cy="120" r="9" fill="#111"/><path d="M204 78 L176 112" stroke="#fff" stroke-width="2.5" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><text x="214" y="54" font-size="12" font-weight="700">ボールを持つ人</text><text x="80" y="140" font-size="12" font-weight="700">パスは後ろへOK</text><text x="306" y="32" font-size="12" font-weight="700">インゴール</text><text x="306" y="172" font-size="11" font-weight="700">置いたら</text><text x="306" y="186" font-size="11" font-weight="700">トライ</text><text x="20" y="32" font-size="12" font-weight="700">→ 攻める向き</text></svg>'},
+ pts:[["5","トライ","相手のゴールラインの先（インゴール）にボールを持ちこんで地面につけたら5点。いちばん大きい得点。"],["2","コンバージョン","トライのあとにもらえるおまけのキック。H型のゴールのバーの上・ポールの間を通れば2点。"],["3","ペナルティゴール","相手の反則でもらったキックで、ゴールを狙って決めたら3点。"],["3","ドロップゴール","プレー中にボールを一度地面に落とし、跳ね返りを蹴ってゴールに入れたら3点。"]],
+ qa:[["ボールを前に落として止まった","ノックオン。ボールを手から前にこぼすと反則で、相手ボールのスクラムから再開。"],["前にパスしたら止まった","スローフォワード。ラグビーは前へのパスが禁止。これも相手ボールのスクラムに。"],["みんなで組み合って押し合っている","スクラム。軽い反則のあとの再開方法。8人ずつで組んで、真ん中に入れたボールを足で後ろに出す。"],["ボールが横から出たら、高く持ち上げて投げ入れている","ラインアウト。並んだ選手の間にボールを投げ、仲間が持ち上げてもらってキャッチする。"],["寝ている選手がボールを離さず笛","タックルされた人はすぐボールを離さないといけない（ノット・リリース・ザ・ボール）。離さないと反則。"],["黄色いカードの選手がいなくなった","イエローカードは一時退場（シンビン）。しばらく外で待つ間、チームは少ない人数で戦う。"]],
+ words:[["タックル","ボールを持った相手を止めるプレー。肩より上へのタックルは危険なので反則。"],["ラック","タックルのあと、地面のボールの上で両チームが押し合う状態。手は使えない。"],["モール","ボールを持った人を立ったまま囲んで押し合う状態。そのままトライになることも。"],["ジャッカル","倒れた相手からボールを奪うプレー。決まると一気に流れが変わる。"],["TMO","ビデオ判定。トライかどうか、危険なプレーがなかったかを映像で確認する。"],["ノーサイド","試合終了のこと。終わったら敵も味方もない、というラグビーらしい言葉。"]],
+ watch:[["時間が過ぎても最後まで見る","80分を過ぎてもボールが生きている限り続くので、最後の1プレーで逆転もある。"],["スクラムの押し合いは見どころ","押し勝つと反則がもらえて得点のチャンスに。スクラムが押されるとスタンドがどよめく。"]]},
+
+{id:"football",en:"American Football",ja:"アメリカンフットボール",ac:"#ffd23f",no:"04",
+ catch:"陣取りゲーム。4回の攻撃で10ヤード進めば、また攻撃を続けられる。",
+ tag:"はじめてのアメフト観戦に！",
+ icon:'<ellipse cx="65" cy="65" rx="52" ry="30" transform="rotate(-35 65 65)" fill="#fff" stroke="#111" stroke-width="3"/><path d="M42 82 L88 48" stroke="#111" stroke-width="3"/><path d="M57 60l8 10M65 55l8 10M73 50l8 10" stroke="#111" stroke-width="3"/><path d="M32 70l10 14M88 46l10 14" stroke="#111" stroke-width="3"/>',
+ facts:[["勝ち方","点が多い方の勝ち","同点なら延長戦（オーバータイム）がある大会が多い。"],["時間","15分×4クォーター","時計がよく止まるので、実際は3時間前後かかる。"],["人数","フィールドに11人","攻撃・守備・キックで選手がまるごと入れ替わる。ベンチ入りはとても多い。"]],
+ fig:{cap:"黄色い線まで（10ヤード）4回以内に進めたら、攻撃の権利が続く",svg:'<svg viewBox="0 0 360 200" role="img" aria-label="アメフトのフィールド図"><rect x="8" y="10" width="344" height="180" fill="#ffd23f" stroke="#111" stroke-width="2"/><g stroke="#111" stroke-width="1.5"><line x1="48" y1="10" x2="48" y2="190"/><line x1="88" y1="10" x2="88" y2="190"/><line x1="128" y1="10" x2="128" y2="190"/><line x1="168" y1="10" x2="168" y2="190"/><line x1="208" y1="10" x2="208" y2="190"/><line x1="248" y1="10" x2="248" y2="190"/><line x1="288" y1="10" x2="288" y2="190"/></g><rect x="312" y="10" width="40" height="180" fill="#fff" stroke="#111" stroke-width="2"/><line x1="128" y1="10" x2="128" y2="190" stroke="#111" stroke-width="4"/><line x1="208" y1="10" x2="208" y2="190" stroke="#fff" stroke-width="6"/><line x1="208" y1="10" x2="208" y2="190" stroke="#111" stroke-width="1.5" stroke-dasharray="4 4"/><ellipse cx="124" cy="100" rx="9" ry="6" fill="#111"/><path d="M136 100 H196" stroke="#111" stroke-width="3" marker-end="url(#ar3)"/><defs><marker id="ar3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="58" y="32" font-size="12" font-weight="700">ここから攻撃</text><text x="212" y="32" font-size="12" font-weight="700">10ヤード先</text><text x="140" y="90" font-size="12" font-weight="700">4回以内に</text><text x="316" y="104" font-size="11" font-weight="700">エンド</text><text x="316" y="118" font-size="11" font-weight="700">ゾーン</text></svg>'},
+ pts:[["6","タッチダウン","相手のエンドゾーンにボールを持ちこむか、エンドゾーンの中でパスを捕ったら6点。"],["1/2","トライ・フォー・ポイント","タッチダウンのあとのおまけ。キックでゴールを通せば1点、もう一度プレーしてエンドゾーンに入れば2点。"],["3","フィールドゴール","キックでゴールポストの間（バーの上）を通したら3点。あと少し届かないときに狙う。"],["2","セーフティ","攻撃側が自分のエンドゾーンの中で倒されると、守備側に2点。"]],
+ qa:[["1プレーごとにすぐ止まる","アメフトは1プレーごとに区切られるスポーツ。止まるたびに作戦を立て直すので、止まるのが普通。"],["4回目なのに蹴った","パント。4回目で10ヤード届きそうにないとき、相手陣地の奥へ蹴って、相手の攻撃をできるだけ遠くから始めさせる作戦。"],["黄色い旗がフィールドに投げこまれた","反則があった合図。審判がマイクで説明し、何ヤードか下げる・進めるなどの罰が決まる。"],["攻撃が始まる前に動いて止められた","フォルススタート。ボールが動く前に攻撃側の選手が動くと反則。5ヤード下がる。"],["パスを相手チームが捕った","インターセプト。その瞬間に攻守が入れ替わる。会場がいちばん沸く場面のひとつ。"],["時計が止まったり動いたりする","パス失敗やボールが外に出たとき、反則のときなどに時計が止まる。終盤は時計の使い方も作戦になる。"]],
+ words:[["QB（クォーターバック）","攻撃の司令塔。ボールを受け取って、投げるか渡すかを決める。"],["ダウン","攻撃の回数。「1st down（ファーストダウン）」は10ヤード進んで更新された状態。"],["ヤード","長さの単位。1ヤード＝約91cm。フィールドは100ヤード。"],["スクリメージライン","プレー開始時のボールの位置の線。前へのパスはこの線より後ろから1回だけ。"],["ファンブル","ボールを落とすこと。どちらのチームが拾ってもOKなので大混乱に。"],["サック","パスを投げる前のQBを倒すこと。守備側の大きな手柄。"]],
+ watch:[["画面や掲示板の「3rd & 4」を見る","「3回目で、あと4ヤード」という意味。数字が小さいほど進めやすい。4th downは勝負の場面。"],["ボールを持っていない選手の動きも見る","パスを受ける人がどこへ走るか、守備がどう読むか。だまし合いがアメフトの面白さ。"]]},
+
+{id:"fencing",en:"Fencing",ja:"フェンシング",ac:"#5ce1e6",no:"05",unit:"本",
+ catch:"細長いコートで1対1。剣で相手を突いて（サーブルは斬っても）、先に15本とったら勝ち。",
+ tag:"ランプを見ればだいたいわかる！",
+ icon:'<path d="M20 110 L100 30" stroke="#111" stroke-width="4"/><path d="M110 110 L30 30" stroke="#111" stroke-width="4"/><circle cx="20" cy="110" r="9" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="110" cy="110" r="9" fill="#fff" stroke="#111" stroke-width="3"/><path d="M34 84l12 12M96 84l-12 12" stroke="#111" stroke-width="6"/>',
+ facts:[["勝ち方","先に15本とった方","時間内に15本届かなければ多い方の勝ち。同点なら1分の延長で先に1本とった方。"],["時間","3分×3ピリオド","個人戦の決勝トーナメントの場合。予選は5本先取・3分が多い。"],["人数","1対1","団体戦は3人ずつで9試合を戦い、合計45本を先にとった方が勝ち。"]],
+ fig:{cap:"有効ならランプが色つき（赤か緑）、有効面の外なら白。電気審判機が判定する",svg:'<svg viewBox="0 0 360 200" role="img" aria-label="フェンシングのピストとランプの図"><rect x="8" y="118" width="344" height="44" fill="#5ce1e6" stroke="#111" stroke-width="2"/><line x1="180" y1="118" x2="180" y2="162" stroke="#111" stroke-width="2"/><line x1="152" y1="118" x2="152" y2="162" stroke="#111" stroke-width="1.5"/><line x1="208" y1="118" x2="208" y2="162" stroke="#111" stroke-width="1.5"/><line x1="40" y1="118" x2="40" y2="162" stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="320" y1="118" x2="320" y2="162" stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="96" y="14" width="168" height="64" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="124" cy="46" r="14" fill="#ff5a5a" stroke="#111" stroke-width="2"/><circle cx="160" cy="46" r="10" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="200" cy="46" r="10" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="236" cy="46" r="14" fill="#3ccf6e" stroke="#111" stroke-width="2"/><text x="102" y="96" font-size="12" font-weight="700">左の選手</text><text x="212" y="96" font-size="12" font-weight="700">右の選手</text><text x="148" y="96" font-size="11" font-weight="700">白＝無効</text><text x="20" y="184" font-size="12" font-weight="700">ピスト（長さ14m）</text><text x="160" y="184" font-size="12" font-weight="700">構える線</text></svg>'},
+ pts:[["1","フルーレ","剣先で胴体を突いたら1本。両方が同時に当てたら「攻撃権」を持っていた方の1本。"],["1","エペ","全身どこを突いても1本。攻撃権はなく、ほぼ同時に当たれば2人とも1本ずつ。"],["1","サーブル","上半身（頭・腕も）を突くか斬ったら1本。攻撃権がある。動きがとても速い。"]],
+ qa:[["両方ランプがついたのに片方だけ点","フルーレとサーブルは「攻撃権」のルール。先に攻撃を始めた方、または相手の剣を払って攻撃権を奪った方の1本になる。"],["審判が手で何かジェスチャーしている","どちらが先に攻撃したか、剣を払ったかを手で説明している。最後に点が入る側に手を上げる。"],["白いランプがついたのに点にならない","有効面（点になる場所）の外に当たった合図。フルーレだけ白ランプがあり、そこでプレーが止まる。"],["コートの端から出て止まった","後ろの端の線から両足で出ると、相手に1本。横から出ると相手が1m前に進んでから再開。"],["始まりの声がフランス語","「アン・ガルド（構えて）」「アレ（はじめ）」「アルト（止め）」。審判用語はフランス語。"],["エペでランプが2つついた","エペは同時突き（ほぼ同時）なら両方1本。リード中の選手はわざと相打ちを狙うこともある。"]],
+ words:[["ピスト","試合をする細長いコート。長さ14m。"],["攻撃権（プライオリティ）","フルーレとサーブルにある「先に攻めた人が優先」というルール。"],["パラード","相手の剣を自分の剣で払って防ぐこと。成功すると攻撃権が移る。"],["リポスト","パラードで防いだあとすぐに突き返す攻撃。"],["フレッシュ","走りこみながら飛びこむ攻撃。サーブルでは禁止。"],["電気審判機","剣とユニフォームが電線でつながっていて、当たるとランプがつく仕組み。"]],
+ watch:[["まずランプの色だけ見る","赤と緑のどちらがついたかで、どちらに点が入りそうかわかる。慣れてきたら審判の手も見てみる。"],["種目ごとのスピードの違い","サーブルは数秒で決まる速さ、エペはじっくりの駆け引き。同じフェンシングでも別の競技みたいに見える。"]]}
+];
+
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+nav.innerHTML=S.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.ja.replace('アメリカンフットボール','アメフト')}</a>`).join('');
+const star='<i>★</i><i>★</i>';
+
+function home(){
+  document.documentElement.style.setProperty('--ac','#ffd23f');
+  return `<section class="cover fade"><div class="wrap">
+    <div class="meta"><span class="tag">観戦初心者のためのルールブック</span><span class="en" style="font-size:18px">Vol.01 / 5 Sports</span></div>
+    <div class="cv"><div>
+    <h1 class="en"><span>Wakaru</span><span class="out">Sports</span><span>Rules</span></h1>
+    <p class="ja"><span class="hl">わかるスポーツルール</span></p>
+    <p class="lead">試合を観に行って「今なにが起きたの？」となったとき用。勝ち方・点の入り方・試合が止まる理由だけ、短くまとめました。気になる競技からどうぞ。</p>
+    </div><div class="toc"><h2 class="en">Contents</h2>${S.map(s=>`<a href="#${s.id}"><span class="en">${s.no}</span><b>${s.ja}</b><span class="d" style="background:${s.ac}"></span></a>`).join('')}</div></div>
+  </div></section>
+  <div class="wrap"><div class="cards">${S.map(s=>`
+    <a class="card" href="#${s.id}" style="--ac:${s.ac}">
+      <div class="face"><span class="en no">No.${s.no}</span><svg viewBox="0 0 130 130" aria-hidden="true">${s.icon}</svg><div class="en big">${s.en.replace('American ','Am. ')}</div></div>
+      <div class="body"><h3>${s.ja}</h3><p>${s.catch}</p><span class="go en">Read →</span></div>
+    </a>`).join('')}</div></div>`;
+}
+
+function page(s){
+  const i=S.indexOf(s),pv=S[(i+S.length-1)%S.length],nx=S[(i+1)%S.length];
+  document.documentElement.style.setProperty('--ac',s.ac);
+  return `<section class="hero fade"><div class="wrap">
+    <div class="meta"><span class="tag">${s.tag}</span><span class="en" style="font-size:18px">No.${s.no} / Wakaru Sports</span></div>
+    <h1 class="en">${s.en}</h1>
+    <div class="row"><span class="name">${s.ja}${star}</span><p class="catch">${s.catch}</p></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><h2 class="en">30 Sec</h2><span class="tag">30秒でわかる基本</span></div>
+    <div class="facts">${s.facts.map(f=>`<div class="fact"><b>${f[0]}</b><strong><span class="hl">${f[1]}</span></strong><p>${f[2]}</p></div>`).join('')}</div>
+    <figure class="fig" style="margin-inline:0">${s.fig.svg}<figcaption>${s.fig.cap}</figcaption></figure>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><h2 class="en">Score</h2><span class="tag">点の入り方</span></div>
+    <div class="pts">${s.pts.map(p=>`<div class="pt"><div class="n en">${p[0]==='0'?'+1':p[0]}<small>${/^[0-9/〜]+$/.test(p[0])&&p[0]!=='0'?(s.unit||'点'):'相手に'}</small></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('')}</div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><h2 class="en">Why Stop?</h2><span class="tag">今なんで止まった？</span></div>
+    <div class="qa">${s.qa.map(q=>`<div class="q"><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('')}</div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><h2 class="en">Words</h2><span class="tag">観戦中によく聞く言葉</span></div>
+    <dl class="words">${s.words.map(w=>`<div class="w"><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')}</dl>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sh"><h2 class="en">Watch Point</h2><span class="tag">ここを見ると楽しい</span></div>
+    <div class="watch">${s.watch.map((w,k)=>`<div class="tip"><span class="en k">0${k+1}</span><div><h3>${w[0]}</h3><p>${w[1]}</p></div></div>`).join('')}</div>
+    <p class="note">※大会やリーグによって細かいルールが違うことがあります。</p>
+  </div></section>
+  <div class="wrap"><nav class="pager" aria-label="ほかの競技">
+    <a href="#${pv.id}"><small>← 前の競技</small><span class="en">${pv.en}</span></a>
+    <a class="nx" href="#${nx.id}"><small>次の競技 →</small><span class="en">${nx.en}</span></a>
+  </nav></div>`;
+}
+
+function route(){
+  const id=location.hash.slice(1),s=S.find(x=>x.id===id);
+  app.innerHTML=s?page(s):home();
+  nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',!!s&&a.dataset.id===s.id));
+  const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo(0,0);
+  document.title=s?`${s.ja}のルール｜わかるスポーツルール`:'わかるスポーツルール';
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
