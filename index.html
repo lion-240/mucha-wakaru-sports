@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>わかるスポーツルール</title>
+<title>むちゃわかるスポーツ</title>
 <meta name="claude:search" content="観戦初心者向けに、サッカー・野球・ラグビー・アメフト・フェンシングのルールをまとめたサイト。競技を選ぶと、勝ち方・点の入り方・試合が止まる理由・よく聞く言葉・観戦のコツが図つきで読める。スポーツ雑誌風の太い英字見出しと、星つきの枠ラベルやハイライトを使ったデザイン。ルールブック、観戦ガイド。">
 <meta name="description" content="試合を観に行って「今なにが起きたの？」をなくす、観戦初心者のためのスポーツルールサイト。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#home"><span class="en">Wakaru Sports</span><small>わかるスポーツルール</small></a>
+    <a class="logo" href="#home"><span class="en">Mucha Wakaru</span><small>むちゃわかるスポーツ</small></a>
     <nav class="nav" id="nav" aria-label="競技"></nav>
   </div>
 </header>
@@ -149,7 +149,7 @@ footer .en{font-size:18px;color:var(--ink)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 
-<footer><div class="wrap"><span class="en">Wakaru Sports Rules</span><br>試合を観に行って「今なにが起きたの？」をなくすためのルールブック。大会やリーグによって細かいルールが違うことがあります。<br>by lion240</div></footer>
+<footer><div class="wrap"><span class="en">Mucha Wakaru Sports</span><br>試合を観に行って「今なにが起きたの？」をなくすためのルールブック。大会やリーグによって細かいルールが違うことがあります。<br>by lion240</div></footer>
 
 <script>
 {
@@ -219,8 +219,8 @@ function home(){
   return `<section class="cover fade"><div class="wrap">
     <div class="meta"><span class="tag">観戦初心者のためのルールブック</span><span class="en" style="font-size:18px">Vol.01 / 5 Sports</span></div>
     <div class="cv"><div>
-    <h1 class="en"><span>Wakaru</span><span class="out">Sports</span><span>Rules</span></h1>
-    <p class="ja"><span class="hl">わかるスポーツルール</span></p>
+    <h1 class="en"><span>Mucha</span><span class="out">Wakaru</span><span>Sports</span></h1>
+    <p class="ja"><span class="hl">むちゃわかるスポーツ</span></p>
     <p class="lead">試合を観に行って「今なにが起きたの？」となったとき用。勝ち方・点の入り方・試合が止まる理由だけ、短くまとめました。気になる競技からどうぞ。</p>
     </div><div class="toc"><h2 class="en">Contents</h2>${S.map(s=>`<a href="#${s.id}"><span class="en">${s.no}</span><b>${s.ja}</b><span class="d" style="background:${s.ac}"></span></a>`).join('')}</div></div>
   </div></section>
@@ -235,7 +235,7 @@ function page(s){
   const i=S.indexOf(s),pv=S[(i+S.length-1)%S.length],nx=S[(i+1)%S.length];
   document.documentElement.style.setProperty('--ac',s.ac);
   return `<section class="hero fade"><div class="wrap">
-    <div class="meta"><span class="tag">${s.tag}</span><span class="en" style="font-size:18px">No.${s.no} / Wakaru Sports</span></div>
+    <div class="meta"><span class="tag">${s.tag}</span><span class="en" style="font-size:18px">No.${s.no} / Mucha Wakaru Sports</span></div>
     <h1 class="en">${s.en}</h1>
     <div class="row"><span class="name">${s.ja}${star}</span><p class="catch">${s.catch}</p></div>
   </div></section>
@@ -273,7 +273,7 @@ function route(){
   nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',!!s&&a.dataset.id===s.id));
   const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);
-  document.title=s?`${s.ja}のルール｜わかるスポーツルール`:'わかるスポーツルール';
+  document.title=s?`${s.ja}のルール｜むちゃわかるスポーツ`:'むちゃわかるスポーツ';
 }
 addEventListener('hashchange',route);route();
 }
